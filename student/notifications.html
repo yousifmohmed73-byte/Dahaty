@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الإشعارات | بحثي</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .page{max-width:900px;margin:auto;padding:28px 18px 60px}
+    .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+    .top a{color:#00D4FF;text-decoration:none}
+    .heading{margin-bottom:25px}
+    .heading h1{font-size:30px;margin-bottom:8px}
+    .heading p,.muted{color:#aeb6ca;line-height:1.8}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+    .toolbar button{padding:10px 14px;border:1px solid #7857FF;border-radius:10px;background:transparent;color:white;cursor:pointer}
+    .list{display:grid;gap:13px}
+    .notification{display:flex;gap:14px;align-items:flex-start;background:#17152F;border:1px solid #383153;border-radius:16px;padding:18px}
+    .notification.unread{border-color:#7857FF;background:#1c1938}
+    .notification-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:#292348;font-size:21px;flex-shrink:0}
+    .notification-content{flex:1;min-width:0}
+    .notification h3{font-size:16px;margin:0 0 7px}
+    .notification p{font-size:14px;color:#aeb6ca;line-height:1.8;margin:0 0 9px}
+    .notification time{font-size:12px;color:#8290a8}
+    .notification-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+    .notification-actions button{padding:8px 11px;border-radius:8px;border:1px solid #45405f;background:transparent;color:#00D4FF;cursor:pointer}
+    .empty{text-align:center;background:#17152F;border-radius:17px;padding:35px 15px;color:#aeb6ca}
+    .count{color:#00D4FF;font-size:14px}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="top">
+      <a href="dashboard.html">← لوحة التحكم</a>
+      <a href="my-research.html">أبحاثي</a>
+    </div>
+
+    <header class="heading">
+      <h1>الإشعارات</h1>
+      <p>كل التحديثات المتعلقة بحسابك وطلبات الأبحاث في مكان واحد.</p>
+    </header>
+
+    <div class="toolbar">
+      <span class="count" id="unreadCount">لا توجد إشعارات جديدة</span>
+      <button type="button" id="markAll">تحديد الكل كمقروء</button>
+    </div>
+
+    <section class="list" id="notificationsList"></section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "bahthy_notifications";
+    const list = document.getElementById("notificationsList");
+    const unreadCount = document.getElementById("unreadCount");
+
+    function loadNotifications() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveNotifications(items) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    function renderNotifications() {
+      const items = loadNotifications();
+      const unread = items.filter(item => !item.read).length;
+
+      unreadCount.textContent = unread
+        ? unread + " إشعار غير مقروء"
+        : "كل الإشعارات مقروءة";
+
+      list.innerHTML = "";
+
+      if (!items.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.innerHTML = "<div style='font-size:40px'>🔔</div><h2>لا توجد إشعارات حتى الآن</h2><p>ستظهر هنا تحديثات طلباتك عند ربط النظام.</p>";
+        list.appendChild(empty);
+        return;
+      }
+
+      items.forEach((item, index) => {
+        const card = document.createElement("article");
+        card.className = "notification" + (item.read ? "" : " unread");
+
+        const icon = document.createElement("div");
+        icon.className = "notification-icon";
+        icon.textContent = item.icon || "🔔";
+
+        const content = document.createElement("div");
+        content.className = "notification-content";
+
+        const title = document.createElement("h3");
+        title.textContent = item.title || "إشعار جديد";
+
+        const body = document.createElement("p");
+        body.textContent = item.message || "";
+
+        const time = document.createElement("time");
+        time.textContent = item.date || "";
+
+        content.append(title, body, time);
+
+        if (!item.read) {
+          const actions = document.createElement("div");
+          actions.className = "notification-actions";
+
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = "تحديد كمقروء";
+          button.addEventListener("click", () => {
+            const updated = loadNotifications();
+            updated[index].read = true;
+            saveNotifications(updated);
+            renderNotifications();
+          });
+
+          actions.appendChild(button);
+          content.appendChild(actions);
+        }
+
+        card.append(icon, content);
+        list.appendChild(card);
+      });
+    }
+
+    document.getElementById("markAll").addEventListener("click", () => {
+      const items = loadNotifications().map(item => ({
+        ...item,
+        read: true
+      }));
+      saveNotifications(items);
+      renderNotifications();
+    });
+
+    renderNotifications();
+  </script>
+</body>
+</html>
