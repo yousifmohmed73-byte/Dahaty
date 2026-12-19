@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الدفع | بحثي</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .page{max-width:760px;margin:auto;padding:28px 18px 60px}
+    .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+    .top a{color:#00D4FF;text-decoration:none}
+    .heading{text-align:center;margin-bottom:25px}
+    .heading h1{font-size:29px;margin-bottom:8px}
+    .heading p,.hint{color:#aeb6ca;line-height:1.8}
+    .panel{background:#17152F;border:1px solid #383153;border-radius:20px;padding:22px;margin-bottom:18px}
+    .panel h2{font-size:19px;margin-top:0}
+    .number-box{background:#090E1A;border:1px solid #7857FF;border-radius:15px;padding:20px;text-align:center;margin:18px 0}
+    .number{font-size:27px;letter-spacing:1px;color:#00D4FF;font-weight:bold;direction:ltr}
+    .copy-btn{margin-top:12px;padding:10px 17px;border-radius:10px;border:1px solid #00D4FF;background:transparent;color:#00D4FF;cursor:pointer}
+    .field{margin:17px 0}
+    .field label{display:block;margin-bottom:8px}
+    .field input{box-sizing:border-box;width:100%;padding:14px;border-radius:11px;border:1px solid #45405f;background:#090E1A;color:white;font:inherit}
+    .field input:focus{outline:1px solid #00D4FF}
+    .file-note{font-size:13px;color:#aeb6ca;margin-top:8px}
+    .main-btn{width:100%;padding:15px;border:0;border-radius:12px;background:linear-gradient(120deg,#7857FF,#00D4FF);font-weight:bold;font-size:16px;cursor:pointer;color:#090E1A}
+    .message{text-align:center;margin-top:15px;line-height:1.8}
+    .warning{border-right:3px solid #00D4FF;padding:10px 13px;background:#101b2b;border-radius:8px;color:#cdd6e9;line-height:1.8;font-size:14px}
+    .preview{display:none;width:100%;max-height:280px;object-fit:contain;border-radius:12px;margin-top:12px;background:#090E1A}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="top">
+      <a href="team-details.html">← بيانات الفريق</a>
+      <a href="dashboard.html">لوحة التحكم</a>
+    </div>
+
+    <header class="heading">
+      <h1>إتمام طلب البحث</h1>
+      <p>حوّل قيمة البحث عبر فودافون كاش، ثم أدخل بيانات التحويل لإرسال طلب المراجعة.</p>
+    </header>
+
+    <section class="panel">
+      <h2>بيانات التحويل</h2>
+      <p class="hint">حوّل المبلغ إلى رقم فودافون كاش التالي:</p>
+
+      <div class="number-box">
+        <div class="number" id="walletNumber">01035649512</div>
+        <button class="copy-btn" type="button" id="copyNumber">نسخ الرقم</button>
+      </div>
+
+      <div class="warning">
+        بعد التحويل احتفظ بصورة الإيصال ورقم العملية. لن يبدأ إعداد البحث إلا بعد مراجعة المالك والموافقة على الدفع.
+      </div>
+    </section>
+
+    <form id="paymentForm" class="panel">
+      <h2>إرسال بيانات التحويل</h2>
+
+      <div class="field">
+        <label for="amount">مبلغ التحويل بالجنيه المصري</label>
+        <input id="amount" type="number" min="1" step="0.01" placeholder="مثال: 50" required>
+      </div>
+
+      <div class="field">
+        <label for="transaction">رقم العملية أو التحويل</label>
+        <input id="transaction" type="text" maxlength="100" placeholder="أدخل رقم العملية" required>
+      </div>
+
+      <div class="field">
+        <label for="receipt">صورة إيصال التحويل</label>
+        <input id="receipt" type="file" accept="image/jpeg,image/png,image/webp" required>
+        <p class="file-note">الصيغ المسموحة: JPG وPNG وWEBP.</p>
+        <img id="preview" class="preview" alt="معاينة إيصال التحويل">
+      </div>
+
+      <button class="main-btn" type="submit">إرسال طلب الدفع</button>
+      <div id="message" class="message" role="status"></div>
+    </form>
+  </main>
+
+  <script>
+    const receiptInput = document.getElementById("receipt");
+    const preview = document.getElementById("preview");
+    const message = document.getElementById("message");
+
+    document.getElementById("copyNumber").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("01035649512");
+        message.textContent = "تم نسخ رقم فودافون كاش.";
+      } catch {
+        message.textContent = "رقم التحويل: 01035649512";
+      }
+    });
+
+    receiptInput.addEventListener("change", () => {
+      const file = receiptInput.files[0];
+      preview.style.display = "none";
+
+      if (!file) return;
+
+      const allowed = ["image/jpeg", "image/png", "image/webp"];
+      if (!allowed.includes(file.type)) {
+        receiptInput.value = "";
+        message.textContent = "اختر صورة بصيغة JPG أو PNG أو WEBP.";
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        receiptInput.value = "";
+        message.textContent = "حجم الصورة يجب ألا يتجاوز 5 ميجابايت.";
+        return;
+      }
+
+      preview.src = URL.createObjectURL(file);
+      preview.style.display = "block";
+      message.textContent = "";
+    });
+
+    document.getElementById("paymentForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const amount = Number(document.getElementById("amount").value);
+      const transaction = document.getElementById("transaction").value.trim();
+      const receipt = receiptInput.files[0];
+
+      if (!amount || amount <= 0 || !transaction || !receipt) {
+        message.textContent = "يرجى إكمال جميع البيانات المطلوبة.";
+        return;
+      }
+
+      message.textContent =
+        "تم التحقق من البيانات على هذه الصفحة فقط. إرسال الطلب وتخزين الإيصال يحتاج إلى ربط Firebase وخدمة رفع الصور.";
+
+      // لا نعلن أن الطلب تم إرساله قبل تنفيذ الربط الحقيقي.
+    });
+  </script>
+</body>
+</html>
