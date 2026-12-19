@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بيانات فريق البحث | بحثي</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .page{max-width:850px;margin:auto;padding:28px 18px 60px}
+    .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+    .top a{color:#00D4FF;text-decoration:none}
+    .heading{text-align:center;margin-bottom:25px}
+    .heading h1{font-size:30px;margin-bottom:8px}
+    .heading p,.hint{color:#aeb6ca}
+    .panel{background:#17152F;border:1px solid #383153;border-radius:20px;padding:22px;margin-bottom:18px}
+    .panel h2{font-size:19px;margin-top:0}
+    .field{margin:15px 0}
+    .field label{display:block;margin-bottom:8px;font-size:14px}
+    .field input{width:100%;padding:14px;border-radius:11px;border:1px solid #45405f;background:#090E1A;color:#fff;outline:none;box-sizing:border-box;font:inherit}
+    .field input:focus{border-color:#00D4FF}
+    .students{display:grid;gap:12px}
+    .student{display:flex;align-items:center;gap:10px}
+    .student input{flex:1;min-width:0;padding:13px;border-radius:10px;border:1px solid #45405f;background:#090E1A;color:white;font:inherit}
+    .student span{color:#00D4FF;min-width:25px}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+    .small-btn{padding:10px 15px;border-radius:10px;border:1px solid #7857FF;background:transparent;color:white;cursor:pointer}
+    .remove-btn{border-color:#a34a65;color:#ff8da7}
+    .main-btn{width:100%;padding:15px;border:0;border-radius:12px;background:linear-gradient(120deg,#7857FF,#00D4FF);font-weight:bold;font-size:16px;cursor:pointer;color:#090E1A}
+    .message{margin-top:15px;color:#ff9bb0;text-align:center}
+    .summary{color:#00D4FF;font-size:14px;margin-bottom:20px}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="top">
+      <a href="dashboard.html">← لوحة التحكم</a>
+      <a href="../pages/subjects.html">تغيير الموضوع</a>
+    </div>
+
+    <header class="heading">
+      <h1>بيانات فريق البحث</h1>
+      <p>أدخل بيانات الفريق التي ستظهر على غلاف البحث.</p>
+    </header>
+
+    <div class="summary" id="researchSummary"></div>
+
+    <form id="teamForm">
+      <section class="panel">
+        <h2>أعضاء الفريق</h2>
+        <p class="hint">أضف من طالبين إلى 6 طلاب. أسماء الطلاب اختيارية.</p>
+        <div class="students" id="studentsList"></div>
+        <div class="actions">
+          <button type="button" class="small-btn" id="addStudent">+ إضافة طالب</button>
+          <button type="button" class="small-btn remove-btn" id="removeStudent">حذف آخر طالب</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>بيانات إضافية</h2>
+        <div class="field">
+          <label for="groupName">اسم المجموعة (اختياري)</label>
+          <input id="groupName" maxlength="80" placeholder="اتركه فارغًا ليقترح الموقع اسمًا">
+        </div>
+        <div class="field">
+          <label for="schoolName">اسم المدرسة (اختياري)</label>
+          <input id="schoolName" maxlength="120" placeholder="اسم المدرسة">
+        </div>
+        <div class="field">
+          <label for="teacherName">اسم المعلم أو المشرف (اختياري)</label>
+          <input id="teacherName" maxlength="120" placeholder="اسم المعلم أو المشرف">
+        </div>
+      </section>
+
+      <button type="submit" class="main-btn">حفظ البيانات والمتابعة ←</button>
+      <div class="message" id="message" role="alert"></div>
+    </form>
+  </main>
+
+  <script>
+    const studentsList = document.getElementById("studentsList");
+    const message = document.getElementById("message");
+    const form = document.getElementById("teamForm");
+
+    let studentCount = 2;
+
+    function createStudent(index, value = "") {
+      const row = document.createElement("div");
+      row.className = "student";
+
+      const number = document.createElement("span");
+      number.textContent = index + 1;
+
+      const input = document.createElement("input");
+      input.type = "text";
+      input.maxLength = 100;
+      input.placeholder = "اسم الطالب (اختياري)";
+      input.value = value;
+
+      row.append(number, input);
+      return row;
+    }
+
+    function renderStudents(savedNames = []) {
+      studentsList.innerHTML = "";
+      for (let i = 0; i < studentCount; i++) {
+        studentsList.appendChild(createStudent(i, savedNames[i] || ""));
+      }
+    }
+
+    document.getElementById("addStudent").addEventListener("click", () => {
+      if (studentCount >= 6) {
+        message.textContent = "الحد الأقصى للفريق هو 6 طلاب.";
+        return;
+      }
+      studentCount++;
+      renderStudents();
+      message.textContent = "";
+    });
+
+    document.getElementById("removeStudent").addEventListener("click", () => {
+      if (studentCount <= 2) {
+        message.textContent = "يجب أن يحتوي الفريق على طالبين على الأقل.";
+        return;
+      }
+      studentCount--;
+      renderStudents();
+      message.textContent = "";
+    });
+
+    const savedNames = JSON.parse(localStorage.getItem("bahthy_team_students") || "[]");
+    if (savedNames.length >= 2 && savedNames.length <= 6) {
+      studentCount = savedNames.length;
+    }
+    renderStudents(savedNames);
+
+    document.getElementById("groupName").value =
+      localStorage.getItem("bahthy_group_name") || "";
+    document.getElementById("schoolName").value =
+      localStorage.getItem("bahthy_school_name") || "";
+    document.getElementById("teacherName").value =
+      localStorage.getItem("bahthy_teacher_name") || "";
+
+    const subject = localStorage.getItem("bahthy_selected_subject");
+    const topic = localStorage.getItem("bahthy_selected_topic");
+
+    document.getElementById("researchSummary").textContent =
+      subject && topic ? "المادة: " + subject + " — الموضوع: " + topic :
+      "لم يتم اختيار المادة والموضوع بعد.";
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const names = [...studentsList.querySelectorAll("input")]
+        .map(input => input.value.trim());
+
+      localStorage.setItem("bahthy_team_students", JSON.stringify(names));
+      localStorage.setItem("bahthy_group_name",
+        document.getElementById("groupName").value.trim());
+      localStorage.setItem("bahthy_school_name",
+        document.getElementById("schoolName").value.trim());
+      localStorage.setItem("bahthy_teacher_name",
+        document.getElementById("teacherName").value.trim());
+
+      const filledNames = names.filter(Boolean).length;
+      if (filledNames > 0 && filledNames < 2) {
+        message.textContent = "إذا أدخلت أسماء الطلاب، أدخل اسمين على الأقل.";
+        return;
+      }
+
+      window.location.href = "payment.html";
+    });
+  </script>
+</body>
+</html>
