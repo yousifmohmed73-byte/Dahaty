@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إدارة المظهر | BAHTHY</title>
+
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    body {
+      padding: 25px 0 50px;
+    }
+
+    .appearance-page {
+      max-width: 1050px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .page-heading {
+      margin-bottom: 28px;
+    }
+
+    .page-heading h1 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .page-heading p {
+      color: var(--text-secondary);
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .settings-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--card-radius);
+      padding: 24px;
+    }
+
+    .settings-card h2 {
+      font-size: 19px;
+      margin-bottom: 20px;
+    }
+
+    .color-field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .color-field label {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .color-input {
+      width: 75px;
+      height: 40px;
+      padding: 3px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--background);
+      cursor: pointer;
+    }
+
+    .setting-control {
+      width: 100%;
+      padding: 12px;
+      margin-top: 9px;
+      border: 1px solid var(--border);
+      border-radius: var(--input-radius);
+      background: var(--background-secondary);
+      color: var(--text);
+    }
+
+    .setting-group {
+      margin-bottom: 18px;
+    }
+
+    .setting-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .preview-box {
+      margin-top: 20px;
+      padding: 25px;
+      border-radius: var(--card-radius);
+      background: var(--background-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .preview-card {
+      padding: 25px;
+      margin-top: 15px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--card-radius);
+    }
+
+    .preview-button {
+      margin-top: 18px;
+      padding: 12px 22px;
+      border: 0;
+      border-radius: var(--button-radius);
+      background: var(--primary);
+      color: white;
+      font-weight: 800;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+
+    .status-message {
+      margin-top: 15px;
+      color: var(--secondary);
+      font-size: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .settings-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .page-heading h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="appearance-page">
+
+    <div class="page-heading">
+      <a href="admin.html" class="text-link">← العودة للوحة المالك</a>
+      <h1>إدارة مظهر الموقع</h1>
+      <p>تحكم في ألوان الموقع وشكله، وشاهد المعاينة قبل الحفظ.</p>
+    </div>
+
+    <div class="settings-grid">
+
+      <section class="settings-card">
+        <h2>🎨 الألوان الرئيسية</h2>
+
+        <div class="color-field">
+          <label for="primary">اللون الأساسي</label>
+          <input class="color-input" type="color" id="primary">
+        </div>
+
+        <div class="color-field">
+          <label for="secondary">اللون الثانوي</label>
+          <input class="color-input" type="color" id="secondary">
+        </div>
+
+        <div class="color-field">
+          <label for="accent">لون التمييز</label>
+          <input class="color-input" type="color" id="accent">
+        </div>
+
+        <div class="color-field">
+          <label for="background">الخلفية الرئيسية</label>
+          <input class="color-input" type="color" id="background">
+        </div>
+
+        <div class="color-field">
+          <label for="backgroundSecondary">الخلفية الفرعية</label>
+          <input class="color-input" type="color" id="backgroundSecondary">
+        </div>
+
+        <div class="color-field">
+          <label for="surface">لون البطاقات</label>
+          <input class="color-input" type="color" id="surface">
+        </div>
+
+        <div class="color-field">
+          <label for="text">لون النصوص</label>
+          <input class="color-input" type="color" id="text">
+        </div>
+
+        <div class="color-field">
+          <label for="textSecondary">لون النصوص الثانوية</label>
+          <input class="color-input" type="color" id="textSecondary">
+        </div>
+      </section>
+
+      <section class="settings-card">
+        <h2>⚙️ إعدادات التصميم</h2>
+
+        <div class="setting-group">
+          <label for="mode">نظام الألوان</label>
+          <select id="mode" class="setting-control">
+            <option value="dark">الوضع الداكن</option>
+            <option value="light">الوضع الفاتح</option>
+          </select>
+        </div>
+
+        <div class="setting-group">
+          <label for="cardRadius">استدارة البطاقات</label>
+          <select id="cardRadius" class="setting-control">
+            <option value="10px">صغيرة</option>
+            <option value="16px">متوسطة</option>
+            <option value="20px">كبيرة</option>
+            <option value="28px">كبيرة جدًا</option>
+          </select>
+        </div>
+
+        <div class="setting-group">
+          <label for="buttonRadius">استدارة الأزرار</label>
+          <select id="buttonRadius" class="setting-control">
+            <option value="6px">مربعة</option>
+            <option value="12px">متوسطة</option>
+            <option value="25px">دائرية</option>
+          </select>
+        </div>
+
+        <div class="setting-group">
+          <label for="fontSize">حجم الخط</label>
+          <select id="fontSize" class="setting-control">
+            <option value="14px">صغير</option>
+            <option value="16px">متوسط</option>
+            <option value="18px">كبير</option>
+            <option value="20px">كبير جدًا</option>
+          </select>
+        </div>
+
+        <div class="setting-group">
+          <label for="pageWidth">عرض الموقع</label>
+          <select id="pageWidth" class="setting-control">
+            <option value="1000px">مضغوط</option>
+            <option value="1180px">متوسط</option>
+            <option value="1350px">واسع</option>
+            <option value="1500px">واسع جدًا</option>
+          </select>
+        </div>
+
+        <div class="setting-group">
+          <label for="animationEnabled">الحركات والتأثيرات</label>
+          <select id="animationEnabled" class="setting-control">
+            <option value="true">مفعلة</option>
+            <option value="false">متوقفة</option>
+          </select>
+        </div>
+      </section>
+
+    </div>
+
+    <section class="settings-card" style="margin-top:20px">
+      <h2>👁️ معاينة التصميم</h2>
+
+      <div class="preview-box">
+        <h2>بحثك يبدأ من هنا.</h2>
+        <p>منصة بحثي لإعداد الأبحاث بطريقة منظمة وسهلة.</p>
+
+        <div class="preview-card">
+          <h3>بطاقة تجريبية</h3>
+          <p>هكذا ستظهر البطاقات داخل الموقع بعد تطبيق المظهر.</p>
+          <button class="preview-button">ابدأ بحثك</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="saveButton">
+          حفظ المظهر
+        </button>
+
+        <button class="btn btn-outline" id="resetButton">
+          استعادة الافتراضي
+        </button>
+      </div>
+
+      <p class="status-message" id="status"></p>
+    </section>
+
+  </main>
+
+  <script src="../js/theme.js"></script>
+  <script src="../js/theme-loader.js"></script>
+
+  <script>
+    const theme = window.BAHTHY_THEME;
+    let current = theme.get();
+
+    const colorFields = [
+      "primary",
+      "secondary",
+      "accent",
+      "background",
+      "backgroundSecondary",
+      "surface",
+      "text",
+      "textSecondary"
+    ];
+
+    function getColorValue(value) {
+      if (!value) return "#000000";
+
+      if (value.startsWith("#")) return value;
+
+      const match = value.match(/\d+/g);
+
+      if (!match || match.length < 3) return "#000000";
+
+      return "#" + match.slice(0, 3)
+        .map(number => Number(number).toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    function updateInputs() {
+      colorFields.forEach(key => {
+        document.getElementById(key).value =
+          getColorValue(current.colors[key]);
+      });
+
+      document.getElementById("mode").value = current.mode;
+      document.getElementById("cardRadius").value =
+        current.layout.cardRadius;
+      document.getElementById("buttonRadius").value =
+        current.layout.buttonRadius;
+      document.getElementById("fontSize").value =
+        current.typography.fontSize;
+      document.getElementById("pageWidth").value =
+        current.layout.pageWidth;
+      document.getElementById("animationEnabled").value =
+        String(current.effects.animationEnabled);
+    }
+
+    function readInputs() {
+      colorFields.forEach(key => {
+        current.colors[key] =
+          document.getElementById(key).value;
+      });
+
+      current.mode = document.getElementById("mode").value;
+      current.layout.cardRadius =
+        document.getElementById("cardRadius").value;
+      current.layout.buttonRadius =
+        document.getElementById("buttonRadius").value;
+      current.typography.fontSize =
+        document.getElementById("fontSize").value;
+      current.layout.pageWidth =
+        document.getElementById("pageWidth").value;
+      current.effects.animationEnabled =
+        document.getElementById("animationEnabled").value === "true";
+    }
+
+    function preview() {
+      readInputs();
+      theme.apply(current);
+    }
+
+    colorFields.forEach(key => {
+      document.getElementById(key).addEventListener("input", preview);
+    });
+
+    [
+      "mode",
+      "cardRadius",
+      "buttonRadius",
+      "fontSize",
+      "pageWidth",
+      "animationEnabled"
+    ].forEach(key => {
+      document.getElementById(key).addEventListener("change", preview);
+    });
+
+    document.getElementById("saveButton").addEventListener("click", () => {
+      readInputs();
+
+      const success = theme.save(current);
+
+      document.getElementById("status").textContent = success
+        ? "تم حفظ المظهر على هذا المتصفح بنجاح."
+        : "تعذر حفظ المظهر. تحقق من مساحة التخزين في المتصفح.";
+    });
+
+    document.getElementById("resetButton").addEventListener("click", () => {
+      current = theme.reset();
+      updateInputs();
+
+      document.getElementById("status").textContent =
+        "تمت استعادة إعدادات المظهر الافتراضية.";
+    });
+
+    updateInputs();
+    theme.apply(current);
+  </script>
+
+</body>
+</html>
