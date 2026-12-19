@@ -1,0 +1,216 @@
+/* BAHTHY - Central Design System */
+
+:root {
+  color-scheme: dark;
+
+  /* Brand colors */
+  --primary: #7857FF;
+  --primary-hover: #9278FF;
+  --secondary: #00D4FF;
+  --accent: #B18CFF;
+
+  /* Backgrounds */
+  --background: #090E1A;
+  --background-secondary: #101426;
+  --surface: #17152F;
+  --surface-hover: #211E40;
+
+  /* Text */
+  --text: #F3F5FC;
+  --text-secondary: #A9ADC2;
+  --text-muted: #777D96;
+
+  /* Borders and effects */
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(120, 87, 255, 0.35);
+  --shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+  --glow: 0 0 25px rgba(120, 87, 255, 0.18);
+
+  /* Layout */
+  --card-radius: 20px;
+  --button-radius: 13px;
+  --input-radius: 12px;
+  --page-width: 1200px;
+  --section-spacing: 32px;
+
+  /* Typography */
+  --font-family: "Cairo", sans-serif;
+  --font-size: 16px;
+  --heading-weight: 800;
+
+  /* Motion */
+  --transition-speed: 0.25s;
+  --animation-enabled: 1;
+}
+
+/* Light theme */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --background: #F5F6FC;
+  --background-secondary: #ECEEFA;
+  --surface: #FFFFFF;
+  --surface-hover: #F0EDFF;
+
+  --text: #17152A;
+  --text-secondary: #555B70;
+  --text-muted: #777D91;
+
+  --border: rgba(20, 20, 50, 0.12);
+  --border-strong: rgba(120, 87, 255, 0.30);
+
+  --shadow: 0 12px 35px rgba(20, 20, 50, 0.08);
+  --glow: 0 0 20px rgba(120, 87, 255, 0.10);
+}
+
+/* Global foundation */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: var(--font-size);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  direction: rtl;
+  font-family: var(--font-family);
+  color: var(--text);
+  background: var(--background);
+  transition:
+    background var(--transition-speed) ease,
+    color var(--transition-speed) ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--secondary);
+  text-decoration: none;
+  transition: color var(--transition-speed) ease;
+}
+
+a:hover {
+  color: var(--primary-hover);
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Shared layout */
+.container {
+  width: min(100% - 32px, var(--page-width));
+  margin-inline: auto;
+}
+
+.section {
+  margin-block: var(--section-spacing);
+}
+
+/* Shared cards */
+.card,
+.panel,
+.glass-card {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow);
+  transition:
+    background var(--transition-speed) ease,
+    border-color var(--transition-speed) ease,
+    transform var(--transition-speed) ease;
+}
+
+.card:hover,
+.glass-card:hover {
+  border-color: var(--border-strong);
+}
+
+/* Shared buttons */
+.btn,
+button.primary-button {
+  border: 0;
+  border-radius: var(--button-radius);
+  padding: 12px 22px;
+  color: #FFFFFF;
+  background: var(--primary);
+  transition:
+    background var(--transition-speed) ease,
+    transform var(--transition-speed) ease;
+}
+
+.btn:hover,
+button.primary-button:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+/* Shared form fields */
+input,
+textarea,
+select {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--input-radius);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text);
+  font-weight: var(--heading-weight);
+}
+
+/* Selection */
+::selection {
+  color: #FFFFFF;
+  background: var(--primary);
+}
+
+/* Accessibility */
+:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
