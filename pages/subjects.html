@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اختيار المادة | بحثي</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .page-wrap{max-width:1100px;margin:auto;padding:30px 18px 60px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:35px}
+    .back-link{color:#00D4FF;text-decoration:none}
+    .intro{text-align:center;margin-bottom:30px}
+    .intro h1{font-size:clamp(25px,5vw,38px);margin-bottom:10px}
+    .intro p{color:#aeb6ca}
+    .section-title{font-size:21px;margin:28px 0 16px}
+    .subjects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+    .subject-card{background:rgba(23,21,47,.9);border:1px solid rgba(120,87,255,.25);border-radius:18px;padding:22px 16px;text-align:center;color:#F3F5FC;cursor:pointer;transition:.2s}
+    .subject-card:hover,.subject-card.active{border-color:#00D4FF;transform:translateY(-3px);box-shadow:0 8px 28px #00d4ff18}
+    .subject-icon{font-size:30px;margin-bottom:12px}
+    .subject-card h3{font-size:17px;margin:0}
+    .topics-panel{margin-top:30px;background:rgba(23,21,47,.7);border:1px solid rgba(120,87,255,.25);border-radius:20px;padding:22px}
+    .topics-panel h2{font-size:20px;margin:0 0 8px}
+    .topics-hint{color:#aeb6ca;font-size:14px;margin-bottom:18px}
+    .topic-list{display:grid;gap:11px}
+    .topic-item{display:flex;align-items:center;gap:12px;text-align:right;width:100%;padding:15px;background:#090E1A;border:1px solid #34304e;border-radius:13px;color:#F3F5FC;cursor:pointer;line-height:1.8;transition:.2s}
+    .topic-item:hover{border-color:#00D4FF;background:#101b2b}
+    .topic-number{min-width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#7857FF;color:white;font-size:13px}
+    .topic-item.selected{border-color:#00D4FF;background:#102433}
+    .continue-area{margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .selected-label{color:#aeb6ca;font-size:13px}
+    .continue-btn{border:0;border-radius:12px;padding:13px 22px;background:linear-gradient(120deg,#7857FF,#00D4FF);color:#07101d;font-weight:bold;cursor:pointer}
+    .continue-btn:disabled{opacity:.4;cursor:not-allowed}
+    .empty-state{text-align:center;color:#aeb6ca;padding:25px}
+    @media(max-width:500px){.topics-panel{padding:15px}.subject-card{padding:18px 10px}}
+  </style>
+</head>
+<body>
+  <main class="page-wrap">
+    <div class="topbar">
+      <a class="back-link" href="../student/dashboard.html">← لوحة التحكم</a>
+      <strong>بحثي BAHTHY</strong>
+    </div>
+
+    <section class="intro">
+      <h1>ابدأ بحثك من هنا</h1>
+      <p>اختر المادة الدراسية، ثم اختر الموضوع الذي تريد إعداد بحثك عنه.</p>
+    </section>
+
+    <h2 class="section-title">اختر المادة</h2>
+    <div class="subjects-grid" id="subjectsGrid"></div>
+
+    <section class="topics-panel" id="topicsPanel" hidden>
+      <h2 id="topicsTitle">موضوعات المادة</h2>
+      <p class="topics-hint">اختر موضوعًا واحدًا للمتابعة.</p>
+      <div class="topic-list" id="topicList"></div>
+      <div class="continue-area">
+        <span class="selected-label" id="selectedLabel">لم يتم اختيار موضوع بعد</span>
+        <button class="continue-btn" id="continueBtn" disabled onclick="continueToTeam()">متابعة ←</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const subjects = [
+      {
+        name: "اللغة العربية",
+        icon: "📚",
+        topics: [
+          "التحول الرقمي والهوية",
+          "الذكاء الاصطناعي واللغة",
+          "العامية والفصحى في الإعلانات",
+          "الأدب وصورة المجتمع المصري",
+          "القراءة الناقدة",
+          "الخطأ اللغوي والفكر العلمي",
+          "البلاغة والخطاب الإعلامي التفاعلي",
+          "الحوار والتناظر والتسامح",
+          "صورة الوطن في الشعر والنثر",
+          "رحلة البطل في الرواية"
+        ]
+      },
+      {
+        name: "التاريخ الوطني",
+        icon: "🏛️",
+        topics: [
+          "دور مصر في مساندة الدول العربية",
+          "خروج العدوان الثلاثي من مصر",
+          "قناة السويس ومواقف الدول من إعادتها",
+          "طرد الهكسوس ودور أحمس الأول",
+          "دور مصر في مواجهة المغول",
+          "ثورة 1919م والنتائج الاجتماعية",
+          "ثورة 1952م والنتائج الاجتماعية",
+          "المقاومة الشعبية ضد الاحتلال البريطاني",
+          "الحرب العالمية الأولى ومصر",
+          "تلاحم الشعب والجيش لاسترداد الأرض"
+        ]
+      },
+      {
+        name: "البرمجة والذكاء الاصطناعي",
+        icon: "💻",
+        topics: [
+          "قانون مور وطاقة الخوادم",
+          "الحوسبة الطرفية والمدن الذكية",
+          "التسلسل الهيكلي لتقنيات الذكاء الاصطناعي",
+          "المراجعة البشرية وأخطاء الذكاء الاصطناعي التوليدي",
+          "تنوع البيانات والتحيز في الذكاء الاصطناعي",
+          "التشفير والمصادقة وتأمين الاتصال (HTTPS/TLS)",
+          "الصلاحيات الأقل وحماية الملفات المدرسية",
+          "الاستجابة للحوادث: عزل الجهاز المصاب",
+          "الهيكلية ثلاثية الطبقات وتطبيقات الويب",
+          "تصميم تجربة المستخدم (UX/UI) والتحسين التكراري"
+        ]
+      },
+      {
+        name: "الرياضيات",
+        icon: "📐",
+        topics: [
+          "توظيف كثيرات الحدود والمقادير الكسرية في نمذجة وتحسين كفاءة نقل البيانات في الشبكات الرقمية",
+          "توظيف المتتابعات والمتسلسلات في نمذجة استهلاك الكهرباء وترشيد الطاقة",
+          "توظيف الأعداد المركبة والمعادلات التربيعية في نمذجة تغير الجهد الكهربائي وتحليل مخاطر تلف الأجهزة المنزلية والإلكترونية",
+          "توظيف معادلات المستقيمات والدوائر في النمذجة الرياضية لتحديد المواقع المثلى لأبراج الاتصالات وتحسين التغطية الجغرافية",
+          "توظيف الدوال المثلثية في النمذجة الرياضية لحركة أمواج البحر وتحليل ارتفاعها وسعتها وعلاقتها بتآكل السواحل",
+          "توظيف الدوال الأسية واللوغاريتمات في النمذجة الرياضية لتناقص تركيز الدواء في جسم المريض بمرور الزمن",
+          "توظيف التكامل المحدد في النمذجة الرياضية لحساب الطاقة الكهربائية الناتجة عن الألواح الشمسية وتحليل فترات الإنتاج الأعلى",
+          "توظيف المتغيرات العشوائية والاحتمالات والقيمة المتوقعة والتباين في تحليل العلاقة بين عمر المريض ونتائج العمليات الجراحية",
+          "توظيف التفاضل والتكامل في النمذجة الرياضية لتحسين كفاءة الري بالتنقيط وترشيد استهلاك المياه",
+          "توظيف كثيرات الحدود والمعادلات التربيعية في النمذجة الرياضية لتحليل انتظام ضربات القلب باستخدام إشارات تخطيط القلب (ECG)"
+        ]
+      },
+      {
+        name: "الفيزياء",
+        icon: "⚛️",
+        topics: [
+          "المشية الاصطناعية: تطبيق عزم القوة والتوازن الديناميكي للأطراف الاصطناعية للساق",
+          "الطول المحوري للعين والعدسات المصححة",
+          "المجالات الكهرومغناطيسية للأجهزة المنزلية وأداء شبكات الـ Wi-Fi",
+          "زاوية ميل شفرات توربينات الرياح والقوة الدافعة الكهربية المتولدة",
+          "طول البندول وكتلته والقدرة الكهربية المتولدة من الحركة الاهتزازية",
+          "الخلايا الشمسية أحادية البلورة مقابل متعددة الكريستالات"
+        ]
+      },
+      {
+        name: "اللغة الإنجليزية",
+        icon: "🌍",
+        topics: [
+          "History Told Through School Life",
+          "Food as a Historical Archive",
+          "A School Day That Supports Sleep",
+          "A Calmer Examination Week",
+          "Movement Within a Crowded School",
+          "The Reading Escape Room",
+          "The Mini Arts Festival",
+          "Choosing What to Share",
+          "Where a School's Electricity Goes",
+          "Trees or Shade Structures"
+        ]
+      }
+    ];
+
+    let selectedSubject = null;
+    let selectedTopic = null;
+
+    const subjectsGrid = document.getElementById("subjectsGrid");
+    const topicsPanel = document.getElementById("topicsPanel");
+    const topicsTitle = document.getElementById("topicsTitle");
+    const topicList = document.getElementById("topicList");
+    const selectedLabel = document.getElementById("selectedLabel");
+    const continueBtn = document.getElementById("continueBtn");
+
+    subjects.forEach((subject, index) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "subject-card";
+      card.innerHTML = `
+        <div class="subject-icon">${subject.icon}</div>
+        <h3>${subject.name}</h3>
+      `;
+      card.addEventListener("click", () => chooseSubject(index, card));
+      subjectsGrid.appendChild(card);
+    });
+
+    function chooseSubject(index, card) {
+      selectedSubject = subjects[index];
+      selectedTopic = null;
+
+      document.querySelectorAll(".subject-card").forEach(item => {
+        item.classList.remove("active");
+      });
+      card.classList.add("active");
+
+      topicsTitle.textContent = "موضوعات " + selectedSubject.name;
+      topicList.innerHTML = "";
+      selectedLabel.textContent = "لم يتم اختيار موضوع بعد";
+      continueBtn.disabled = true;
+
+      selectedSubject.topics.forEach((topic, topicIndex) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "topic-item";
+        button.innerHTML = `
+          <span class="topic-number">${topicIndex + 1}</span>
+          <span></span>
+        `;
+        button.querySelector("span:last-child").textContent = topic;
+
+        button.addEventListener("click", () => {
+          selectedTopic = topic;
+          document.querySelectorAll(".topic-item").forEach(item => {
+            item.classList.remove("selected");
+          });
+          button.classList.add("selected");
+          selectedLabel.textContent = "الموضوع المختار: " + topic;
+          continueBtn.disabled = false;
+        });
+
+        topicList.appendChild(button);
+      });
+
+      topicsPanel.hidden = false;
+      topicsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function continueToTeam() {
+      if (!selectedSubject || !selectedTopic) return;
+
+      localStorage.setItem("bahthy_selected_subject", selectedSubject.name);
+      localStorage.setItem("bahthy_selected_topic", selectedTopic);
+
+      window.location.href = "team-details.html";
+    }
+  </script>
+</body>
+</html>
