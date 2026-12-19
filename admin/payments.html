@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>طلبات الدفع | بحثي</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .page{max-width:1150px;margin:auto;padding:25px 18px 60px}
+    .heading{margin:22px 0}
+    .heading h1{font-size:28px;margin-bottom:8px}
+    .muted{color:var(--text-secondary);line-height:1.8}
+    .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:25px 0}
+    .summary-card,.payment-card{background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:19px}
+    .summary-card small{color:var(--text-secondary)}
+    .summary-card strong{display:block;font-size:25px;margin-top:9px;color:var(--secondary)}
+    .toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+    .toolbar input,.toolbar select{padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);min-width:160px}
+    .payments-list{display:grid;gap:15px}
+    .payment-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .payment-top h2{font-size:18px}
+    .status{display:inline-block;padding:6px 12px;border-radius:20px;background:var(--surface-hover);font-size:12px}
+    .details{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}
+    .detail{padding:12px;background:var(--background-secondary);border-radius:10px}
+    .detail small{display:block;color:var(--text-secondary);margin-bottom:6px}
+    .receipt{display:inline-block;color:var(--secondary);margin:8px 0}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+    .actions button{padding:10px 18px;border:0;border-radius:10px;font-weight:bold}
+    .approve{background:#176b48;color:white}
+    .reject{background:#8b3038;color:white}
+    .empty{text-align:center;padding:35px;color:var(--text-secondary)}
+    .warning{padding:13px;background:#30251b;color:#ffd49b;border:1px solid #805a2a;border-radius:12px;margin:18px 0;line-height:1.8}
+    @media(max-width:550px){.heading h1{font-size:23px}.toolbar>*{width:100%}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <a class="text-link" href="admin.html">← العودة للوحة المالك</a>
+
+    <header class="heading">
+      <h1>طلبات الدفع</h1>
+      <p class="muted">مراجعة تحويلات الطلاب وإدارة الموافقة على طلبات الدفع.</p>
+    </header>
+
+    <div class="warning">
+      ⚠️ هذه نسخة واجهة أولية. الطلبات لا تُقرأ من قاعدة البيانات بعد، وأزرار القبول والرفض تجريبية ولا تُفعّل اشتراكًا حقيقيًا.
+    </div>
+
+    <section class="summary">
+      <div class="summary-card">
+        <small>إجمالي الطلبات المعروضة</small>
+        <strong id="totalCount">0</strong>
+      </div>
+      <div class="summary-card">
+        <small>قيد المراجعة</small>
+        <strong id="pendingCount">0</strong>
+      </div>
+      <div class="summary-card">
+        <small>مقبولة</small>
+        <strong id="approvedCount">0</strong>
+      </div>
+      <div class="summary-card">
+        <small>مرفوضة</small>
+        <strong id="rejectedCount">0</strong>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <input id="searchInput" type="search" placeholder="ابحث باسم الطالب أو رقم العملية">
+      <select id="statusFilter">
+        <option value="all">كل الحالات</option>
+        <option value="pending">قيد المراجعة</option>
+        <option value="approved">مقبول</option>
+        <option value="rejected">مرفوض</option>
+      </select>
+    </section>
+
+    <section class="payments-list" id="paymentsList">
+      <div class="empty">لا توجد طلبات دفع معروضة حاليًا.</div>
+    </section>
+  </main>
+
+  <script>
+    "use strict";
+
+    // بيانات تجريبية للعرض فقط.
+    // سيتم استبدالها بطلبات Firebase بعد تجهيز قاعدة البيانات.
+    const payments = [];
+
+    const list = document.getElementById("paymentsList");
+    const searchInput = document.getElementById("searchInput");
+    const statusFilter = document.getElementById("statusFilter");
+
+    function updateSummary() {
+      document.getElementById("totalCount").textContent = payments.length;
+      document.getElementById("pendingCount").textContent =
+        payments.filter(p => p.status === "pending").length;
+      document.getElementById("approvedCount").textContent =
+        payments.filter(p => p.status === "approved").length;
+      document.getElementById("rejectedCount").textContent =
+        payments.filter(p => p.status === "rejected").length;
+    }
+
+    function createPaymentCard(payment) {
+      const card = document.createElement("article");
+      card.className = "payment-card";
+
+      const statusLabels = {
+        pending: "قيد المراجعة",
+        approved: "مقبول",
+        rejected: "مرفوض"
+      };
+
+      const top = document.createElement("div");
+      top.className = "payment-top";
+
+      const title = document.createElement("h2");
+      title.textContent = payment.student || "طالب";
+
+      const status = document.createElement("span");
+      status.className = "status";
+      status.textContent = statusLabels[payment.status] || "غير معروف";
+
+      top.append(title, status);
+      card.appendChild(top);
+
+      const details = document.createElement("div");
+      details.className = "details";
+
+      const fields = [
+        ["المبلغ", `${payment.amount} جنيه`],
+        ["رقم العملية", payment.transaction || "غير متوفر"],
+        ["تاريخ الطلب", payment.date || "غير متوفر"],
+        ["رقم الهاتف", payment.phone || "غير متوفر"]
+      ];
+
+      fields.forEach(([label, value]) => {
+        const item = document.createElement("div");
+        item.className = "detail";
+
+        const small = document.createElement("small");
+        small.textContent = label;
+
+        const strong = document.createElement("strong");
+        strong.textContent = value;
+
+        item.append(small, strong);
+        details.appendChild(item);
+      });
+
+      card.appendChild(details);
+
+      if (payment.receipt) {
+        const receipt = document.createElement("a");
+        receipt.className = "receipt";
+        receipt.href = payment.receipt;
+        receipt.target = "_blank";
+        receipt.rel = "noopener noreferrer";
+        receipt.textContent = "عرض إيصال التحويل";
+        card.appendChild(receipt);
+      }
+
+      if (payment.status === "pending") {
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const approve = document.createElement("button");
+        approve.className = "approve";
+        approve.textContent = "قبول الطلب";
+        approve.addEventListener("click", () => {
+          alert("القبول الحقيقي يحتاج ربط قاعدة البيانات والتحقق من صلاحية المالك.");
+        });
+
+        const reject = document.createElement("button");
+        reject.className = "reject";
+        reject.textContent = "رفض الطلب";
+        reject.addEventListener("click", () => {
+          alert("الرفض الحقيقي يحتاج حفظ سبب الرفض في قاعدة البيانات.");
+        });
+
+        actions.append(approve, reject);
+        card.appendChild(actions);
+      }
+
+      return card;
+    }
+
+    function renderPayments() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filter = statusFilter.value;
+
+      const filtered = payments.filter(payment => {
+        const searchable = [
+          payment.student,
+          payment.transaction,
+          payment.phone
+        ].join(" ").toLowerCase();
+
+        return searchable.includes(query) &&
+          (filter === "all" || payment.status === filter);
+      });
+
+      list.replaceChildren();
+
+      if (!filtered.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "لا توجد طلبات تطابق البحث.";
+        list.appendChild(empty);
+      } else {
+        filtered.forEach(payment => {
+          list.appendChild(createPaymentCard(payment));
+        });
+      }
+
+      updateSummary();
+    }
+
+    searchInput.addEventListener("input", renderPayments);
+    statusFilter.addEventListener("change", renderPayments);
+
+    renderPayments();
+  </script>
+</body>
+</html>
