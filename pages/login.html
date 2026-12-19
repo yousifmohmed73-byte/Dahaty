@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090E1A">
+  <title>تسجيل الدخول | BAHTHY</title>
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 35px 15px;
+    }
+
+    .login-card {
+      width: min(460px, 100%);
+      padding: 38px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 25px;
+      background: linear-gradient(145deg, #17152F, #11182B);
+      box-shadow: 0 25px 80px rgba(0,0,0,.3);
+    }
+
+    .login-logo {
+      width: 65px;
+      height: 65px;
+      margin: 0 auto 20px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      font-size: 32px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #7857FF, #4930B9);
+      box-shadow: 0 8px 30px rgba(120,87,255,.3);
+    }
+
+    .login-heading {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .login-heading h1 {
+      font-size: 27px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .login-heading p {
+      color: #A5ADC2;
+      font-size: 14px;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 13px;
+      outline: none;
+      color: #F3F5FC;
+      background: rgba(255,255,255,.04);
+      font-family: inherit;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .field input:focus {
+      border-color: #7857FF;
+      box-shadow: 0 0 0 3px rgba(120,87,255,.12);
+    }
+
+    .field input::placeholder {
+      color: #747E96;
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap input {
+      padding-left: 55px;
+    }
+
+    .show-password {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: #A5ADC2;
+      font-size: 12px;
+    }
+
+    .forgot {
+      display: block;
+      text-align: left;
+      color: #00D4FF;
+      font-size: 13px;
+      margin-top: -8px;
+      margin-bottom: 22px;
+    }
+
+    .login-button {
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 13px;
+      color: white;
+      background: linear-gradient(120deg, #7857FF, #6241DF);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 900;
+      transition: .2s;
+    }
+
+    .login-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(120,87,255,.3);
+    }
+
+    .login-button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .message {
+      display: none;
+      margin-top: 17px;
+      padding: 12px;
+      border-radius: 11px;
+      font-size: 13px;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .message.error {
+      display: block;
+      color: #FF9AAB;
+      background: rgba(255,77,141,.1);
+      border: 1px solid rgba(255,77,141,.2);
+    }
+
+    .message.success {
+      display: block;
+      color: #78E6B2;
+      background: rgba(55,200,130,.1);
+      border: 1px solid rgba(55,200,130,.2);
+    }
+
+    .register-link {
+      text-align: center;
+      color: #A5ADC2;
+      font-size: 13px;
+      margin-top: 25px;
+    }
+
+    .register-link a {
+      color: #00D4FF;
+      font-weight: 800;
+    }
+
+    @media(max-width:480px) {
+      .login-card {
+        padding: 28px 21px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+
+  <header>
+    <div class="container navbar">
+      <a href="../index.html" class="brand">
+        <div class="brand-icon">ب</div>
+        <div class="brand-name">BAHTHY<span>.</span></div>
+      </a>
+
+      <a href="../index.html" class="btn btn-outline">الرئيسية</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="login-card">
+
+      <div class="login-logo">ب</div>
+
+      <div class="login-heading">
+        <h1>مرحبًا بعودتك</h1>
+        <p>سجل دخولك للوصول إلى لوحة التحكم الخاصة بك</p>
+      </div>
+
+      <form id="loginForm">
+
+        <div class="field">
+          <label for="email">البريد الإلكتروني</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="example@email.com"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="password">كلمة المرور</label>
+
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="password"
+              placeholder="أدخل كلمة المرور"
+              autocomplete="current-password"
+              minlength="6"
+              required
+            >
+
+            <button
+              type="button"
+              class="show-password"
+              id="togglePassword"
+            >إظهار</button>
+          </div>
+        </div>
+
+        <a href="forgot-password.html" class="forgot">
+          نسيت كلمة المرور؟
+        </a>
+
+        <button type="submit" class="login-button" id="loginButton">
+          تسجيل الدخول
+        </button>
+
+        <div id="message" class="message" role="status"></div>
+
+      </form>
+
+      <div class="register-link">
+        ليس لديك حساب؟
+        <a href="register.html">إنشاء حساب جديد</a>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    جميع الحقوق محفوظة © <strong>BAHTHY</strong> 2026
+  </footer>
+
+  <script>
+    const passwordInput = document.getElementById("password");
+    const togglePassword = document.getElementById("togglePassword");
+    const loginForm = document.getElementById("loginForm");
+    const loginButton = document.getElementById("loginButton");
+    const message = document.getElementById("message");
+
+    togglePassword.addEventListener("click", () => {
+      const hidden = passwordInput.type === "password";
+
+      passwordInput.type = hidden ? "text" : "password";
+      togglePassword.textContent = hidden ? "إخفاء" : "إظهار";
+    });
+
+    loginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      message.className = "message";
+      message.textContent = "";
+
+      const email = document.getElementById("email").value.trim();
+      const password = passwordInput.value;
+
+      if (!email || !password) {
+        message.textContent = "من فضلك أدخل البريد الإلكتروني وكلمة المرور.";
+        message.className = "message error";
+        return;
+      }
+
+      message.textContent = "واجهة تسجيل الدخول جاهزة، وسيتم ربطها بخدمة Firebase في مرحلة الحسابات.";
+      message.className = "message success";
+    });
+  </script>
+
+</body>
+</html>
