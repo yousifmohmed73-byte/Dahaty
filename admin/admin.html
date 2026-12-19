@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة المالك | بحثي</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .page{max-width:1200px;margin:auto;padding:25px 18px 60px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+    .top a{color:#00D4FF;text-decoration:none}
+    .heading{margin-bottom:25px}
+    .heading h1{font-size:30px;margin-bottom:8px}
+    .muted{color:#aeb6ca;line-height:1.8}
+    .notice{background:#30251b;border:1px solid #805a2a;color:#ffd49b;padding:14px;border-radius:12px;margin-bottom:22px;line-height:1.8}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:25px}
+    .stat{background:#17152F;border:1px solid #383153;border-radius:17px;padding:19px}
+    .stat small{color:#aeb6ca}
+    .stat strong{display:block;font-size:28px;color:#00D4FF;margin-top:10px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:15px}
+    .card{background:#17152F;border:1px solid #383153;border-radius:18px;padding:20px}
+    .card h2{font-size:19px;margin-top:0}
+    .card p{color:#aeb6ca;line-height:1.8;font-size:14px}
+    .action{display:block;width:100%;padding:12px;margin-top:10px;border:1px solid #7857FF;border-radius:10px;background:#211d40;color:#fff;text-align:center;text-decoration:none;cursor:pointer;font:inherit}
+    .action:hover{border-color:#00D4FF}
+    .primary{background:linear-gradient(120deg,#7857FF,#00D4FF);color:#090E1A;font-weight:bold;border:0}
+    .footer{margin-top:25px;text-align:center;color:#8290a8;font-size:13px}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="top">
+      <strong>بحثي BAHTHY | إدارة الموقع</strong>
+      <a href="../index.html">عرض الموقع ←</a>
+    </div>
+
+    <header class="heading">
+      <h1>لوحة تحكم المالك</h1>
+      <p class="muted">إدارة الطلاب والطلبات والأبحاث وإعدادات المنصة.</p>
+    </header>
+
+    <div class="notice">
+      ⚠️ هذه واجهة إدارية تجريبية. لا تفتحها للعامة باعتبارها لوحة مالك آمنة قبل تنفيذ تسجيل دخول المالك والتحقق من الصلاحيات على الخادم.
+    </div>
+
+    <section class="stats">
+      <div class="stat">
+        <small>إجمالي الطلاب</small>
+        <strong id="studentsCount">—</strong>
+      </div>
+      <div class="stat">
+        <small>طلبات الدفع</small>
+        <strong id="paymentsCount">—</strong>
+      </div>
+      <div class="stat">
+        <small>الأبحاث الجارية</small>
+        <strong id="activeCount">—</strong>
+      </div>
+      <div class="stat">
+        <small>الأبحاث المكتملة</small>
+        <strong id="completedCount">—</strong>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>💳 طلبات الدفع</h2>
+        <p>مراجعة التحويلات وقبول أو رفض طلبات الدفع مع تسجيل سبب الرفض.</p>
+        <a class="action primary" href="payments.html">إدارة طلبات الدفع</a>
+      </article>
+
+      <article class="card">
+        <h2>👥 إدارة الطلاب</h2>
+        <p>عرض حسابات الطلاب وبياناتهم ومتابعة نشاطهم.</p>
+        <a class="action" href="students.html">قائمة الطلاب</a>
+      </article>
+
+      <article class="card">
+        <h2>📚 إدارة المواد والموضوعات</h2>
+        <p>إضافة المواد والموضوعات وتعديلها أو حذفها وإخفاء المواد مؤقتًا.</p>
+        <a class="action" href="subjects.html">إدارة المحتوى الدراسي</a>
+      </article>
+
+      <article class="card">
+        <h2>📝 متابعة الأبحاث</h2>
+        <p>عرض الأبحاث الجديدة والجارية والمكتملة ومتابعة حالات الإنشاء.</p>
+        <a class="action" href="research.html">إدارة الأبحاث</a>
+      </article>
+
+      <article class="card">
+        <h2>💰 الأسعار والباقات</h2>
+        <p>تغيير سعر البحث وإنشاء باقات وتعديل أسعار الخدمات.</p>
+        <a class="action" href="pricing.html">إدارة الأسعار</a>
+      </article>
+
+      <article class="card">
+        <h2>⚙️ إعدادات الموقع</h2>
+        <p>التحكم في فتح الموقع وإغلاقه وتشغيل محرك الإنشاء وتخصيص الهوية.</p>
+        <a class="action" href="settings.html">إعدادات المنصة</a>
+      </article>
+
+      <article class="card">
+        <h2>📊 سجل العمليات والأخطاء</h2>
+        <p>مراجعة العمليات المهمة والأخطاء التي تحدث أثناء تشغيل المنصة.</p>
+        <a class="action" href="logs.html">عرض السجلات</a>
+      </article>
+
+      <article class="card">
+        <h2>🔔 إشعارات المالك</h2>
+        <p>متابعة التنبيهات المتعلقة بالتسجيلات والمدفوعات والأبحاث.</p>
+        <a class="action" href="notifications.html">عرض الإشعارات</a>
+      </article>
+    </section>
+
+    <div class="footer">
+      BAHTHY — لوحة الإدارة الرئيسية
+    </div>
+  </main>
+
+  <script>
+    // ستُستبدل هذه القيم ببيانات Firebase بعد إعداد صلاحيات المالك.
+    document.getElementById("studentsCount").textContent = "—";
+    document.getElementById("paymentsCount").textContent = "—";
+    document.getElementById("activeCount").textContent = "—";
+    document.getElementById("completedCount").textContent = "—";
+  </script>
+</body>
+</html>
