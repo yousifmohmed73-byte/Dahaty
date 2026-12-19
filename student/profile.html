@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الملف الشخصي | بحثي</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .page{max-width:760px;margin:auto;padding:28px 18px 60px}
+    .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+    .top a{color:#00D4FF;text-decoration:none}
+    .heading{margin-bottom:25px}
+    .heading h1{font-size:30px;margin-bottom:8px}
+    .heading p,.hint{color:#aeb6ca;line-height:1.8}
+    .card{background:#17152F;border:1px solid #383153;border-radius:19px;padding:22px;margin-bottom:18px}
+    .avatar{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#7857FF,#00D4FF);color:#090E1A;font-size:32px;font-weight:bold;margin-bottom:15px}
+    .field{margin:17px 0}
+    .field label{display:block;margin-bottom:8px}
+    .field input{box-sizing:border-box;width:100%;padding:14px;border-radius:11px;border:1px solid #45405f;background:#090E1A;color:white;font:inherit}
+    .field input:focus{outline:1px solid #00D4FF}
+    .field input:disabled{opacity:.6}
+    .btn{width:100%;padding:14px;border:0;border-radius:11px;background:linear-gradient(120deg,#7857FF,#00D4FF);font-weight:bold;font-size:15px;cursor:pointer;color:#090E1A}
+    .secondary{display:block;text-align:center;margin-top:15px;color:#00D4FF;text-decoration:none}
+    .message{margin-top:14px;text-align:center;line-height:1.8}
+    .note{background:#101b2b;border-right:3px solid #00D4FF;padding:12px;border-radius:8px;color:#cdd6e9;font-size:13px;line-height:1.8}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="top">
+      <a href="dashboard.html">← لوحة التحكم</a>
+      <a href="my-research.html">أبحاثي</a>
+    </div>
+
+    <header class="heading">
+      <h1>الملف الشخصي</h1>
+      <p>راجع بيانات حسابك وعدّل المعلومات الشخصية.</p>
+    </header>
+
+    <form id="profileForm">
+      <section class="card">
+        <div class="avatar" id="avatar">ط</div>
+        <h2>بيانات الطالب</h2>
+        <p class="hint">الاسم المعروض في حسابك.</p>
+
+        <div class="field">
+          <label for="studentName">اسم الطالب</label>
+          <input id="studentName" type="text" maxlength="100" placeholder="اكتب اسمك">
+        </div>
+
+        <div class="field">
+          <label for="email">البريد الإلكتروني</label>
+          <input id="email" type="email" disabled>
+        </div>
+
+        <div class="field">
+          <label for="phone">رقم الهاتف (اختياري)</label>
+          <input id="phone" type="tel" maxlength="20" placeholder="رقم الهاتف">
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>بيانات الدراسة</h2>
+
+        <div class="field">
+          <label for="stage">المرحلة الدراسية</label>
+          <input id="stage" type="text" value="الصف الثاني الثانوي - البكالوريا المصرية" disabled>
+        </div>
+
+        <p class="note">
+          بيانات الحساب هنا تجريبية ومحفوظة على هذا الجهاز فقط. تعديل البريد الإلكتروني وإدارة كلمة المرور سيتم بعد ربط Firebase.
+        </p>
+      </section>
+
+      <button class="btn" type="submit">حفظ التعديلات</button>
+      <div class="message" id="message" role="status"></div>
+    </form>
+
+    <a class="secondary" href="../pages/forgot-password.html">هل نسيت كلمة المرور؟</a>
+  </main>
+
+  <script>
+    const nameInput = document.getElementById("studentName");
+    const emailInput = document.getElementById("email");
+    const phoneInput = document.getElementById("phone");
+    const avatar = document.getElementById("avatar");
+    const message = document.getElementById("message");
+
+    nameInput.value = localStorage.getItem("bahthy_student_name") || "";
+    emailInput.value = localStorage.getItem("bahthy_student_email") || "";
+    phoneInput.value = localStorage.getItem("bahthy_student_phone") || "";
+
+    function updateAvatar() {
+      const name = nameInput.value.trim();
+      avatar.textContent = name ? name.charAt(0) : "ط";
+    }
+
+    nameInput.addEventListener("input", updateAvatar);
+
+    document.getElementById("profileForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const name = nameInput.value.trim();
+      if (!name) {
+        message.textContent = "من فضلك أدخل اسم الطالب.";
+        return;
+      }
+
+      localStorage.setItem("bahthy_student_name", name);
+      localStorage.setItem("bahthy_student_phone", phoneInput.value.trim());
+
+      updateAvatar();
+      message.textContent = "تم حفظ التعديلات على هذا الجهاز.";
+    });
+
+    updateAvatar();
+  </script>
+</body>
+</html>
