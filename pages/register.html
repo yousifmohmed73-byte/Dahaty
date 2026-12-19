@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090E1A">
+  <title>إنشاء حساب | BAHTHY</title>
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 35px 15px;
+    }
+
+    .register-card {
+      width: min(500px, 100%);
+      padding: 35px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 25px;
+      background: linear-gradient(145deg, #17152F, #11182B);
+      box-shadow: 0 25px 80px rgba(0,0,0,.3);
+    }
+
+    .register-logo {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 18px;
+      border-radius: 19px;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #7857FF, #4930B9);
+      box-shadow: 0 8px 30px rgba(120,87,255,.3);
+    }
+
+    .register-heading {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .register-heading h1 {
+      font-size: 26px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .register-heading p {
+      color: #A5ADC2;
+      font-size: 14px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 12px;
+      outline: none;
+      color: #F3F5FC;
+      background: rgba(255,255,255,.04);
+      font-family: inherit;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .field input:focus {
+      border-color: #7857FF;
+      box-shadow: 0 0 0 3px rgba(120,87,255,.12);
+    }
+
+    .field input::placeholder {
+      color: #747E96;
+    }
+
+    .register-button {
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 13px;
+      color: white;
+      background: linear-gradient(120deg, #7857FF, #6241DF);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 900;
+      margin-top: 8px;
+      transition: .2s;
+    }
+
+    .register-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(120,87,255,.3);
+    }
+
+    .register-button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .message {
+      display: none;
+      margin-top: 17px;
+      padding: 12px;
+      border-radius: 11px;
+      font-size: 13px;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .message.error {
+      display: block;
+      color: #FF9AAB;
+      background: rgba(255,77,141,.1);
+    }
+
+    .message.success {
+      display: block;
+      color: #78E6B2;
+      background: rgba(55,200,130,.1);
+    }
+
+    .login-link {
+      text-align: center;
+      color: #A5ADC2;
+      font-size: 13px;
+      margin-top: 24px;
+    }
+
+    .login-link a {
+      color: #00D4FF;
+      font-weight: 800;
+    }
+
+    .terms {
+      color: #8993AA;
+      font-size: 12px;
+      line-height: 1.9;
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    @media(max-width:480px) {
+      .register-card {
+        padding: 26px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+
+  <header>
+    <div class="container navbar">
+      <a href="../index.html" class="brand">
+        <div class="brand-icon">ب</div>
+        <div class="brand-name">BAHTHY<span>.</span></div>
+      </a>
+
+      <a href="../index.html" class="btn btn-outline">الرئيسية</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="register-card">
+
+      <div class="register-logo">ب</div>
+
+      <div class="register-heading">
+        <h1>أنشئ حسابك الآن</h1>
+        <p>ابدأ رحلتك البحثية مع BAHTHY</p>
+      </div>
+
+      <form id="registerForm">
+
+        <div class="field">
+          <label for="name">الاسم الكامل</label>
+          <input
+            type="text"
+            id="name"
+            placeholder="اكتب اسمك بالكامل"
+            autocomplete="name"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="email">البريد الإلكتروني</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="example@email.com"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="password">كلمة المرور</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="6 أحرف على الأقل"
+            autocomplete="new-password"
+            minlength="6"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">تأكيد كلمة المرور</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            placeholder="أعد كتابة كلمة المرور"
+            autocomplete="new-password"
+            minlength="6"
+            required
+          >
+        </div>
+
+        <button type="submit" class="register-button" id="registerButton">
+          إنشاء الحساب
+        </button>
+
+        <div id="message" class="message" role="status"></div>
+
+      </form>
+
+      <p class="terms">
+        بإنشاء الحساب، فإنك توافق على استخدام المنصة وفق شروطها وسياساتها.
+      </p>
+
+      <div class="login-link">
+        لديك حساب بالفعل؟
+        <a href="login.html">تسجيل الدخول</a>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    جميع الحقوق محفوظة © <strong>BAHTHY</strong> 2026
+  </footer>
+
+  <script>
+    const form = document.getElementById("registerForm");
+    const message = document.getElementById("message");
+    const button = document.getElementById("registerButton");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      message.className = "message";
+      message.textContent = "";
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      if (!name || !email || !password || !confirmPassword) {
+        showMessage("يرجى ملء جميع البيانات.", "error");
+        return;
+      }
+
+      if (password.length < 6) {
+        showMessage("كلمة المرور يجب أن تكون 6 أحرف على الأقل.", "error");
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showMessage("كلمتا المرور غير متطابقتين.", "error");
+        return;
+      }
+
+      showMessage(
+        "واجهة التسجيل جاهزة. سيتم ربط إنشاء الحساب بـ Firebase في مرحلة الحسابات.",
+        "success"
+      );
+    });
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = "message " + type;
+    }
+  </script>
+
+</body>
+</html>
