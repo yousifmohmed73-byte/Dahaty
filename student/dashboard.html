@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090E1A">
+  <title>لوحة الطالب | BAHTHY</title>
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      min-height: calc(100vh - 90px);
+    }
+
+    .sidebar {
+      padding: 28px 18px;
+      background: rgba(17,24,43,.75);
+      border-left: 1px solid var(--border);
+    }
+
+    .student-profile {
+      padding: 20px 12px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .avatar {
+      width: 65px;
+      height: 65px;
+      margin: auto auto 12px;
+      border-radius: 21px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--purple), #4930B9);
+      font-size: 27px;
+      font-weight: 900;
+    }
+
+    .student-profile h3 {
+      font-size: 16px;
+    }
+
+    .student-profile p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .side-menu {
+      display: grid;
+      gap: 8px;
+    }
+
+    .side-menu a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px;
+      color: var(--muted);
+      border-radius: 12px;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .side-menu a:hover,
+    .side-menu a.active {
+      background: rgba(120,87,255,.14);
+      color: white;
+    }
+
+    .side-menu a.active {
+      border-right: 3px solid var(--cyan);
+    }
+
+    .dashboard-main {
+      padding: 35px;
+      min-width: 0;
+    }
+
+    .welcome-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .welcome-header h1 {
+      font-size: clamp(23px, 4vw, 32px);
+      font-weight: 900;
+    }
+
+    .welcome-header p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 7px;
+    }
+
+    .notification {
+      width: 47px;
+      height: 47px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(255,255,255,.04);
+      font-size: 21px;
+    }
+
+    .welcome-banner {
+      position: relative;
+      overflow: hidden;
+      padding: 30px;
+      border-radius: 22px;
+      border: 1px solid rgba(120,87,255,.3);
+      background:
+        radial-gradient(circle at 85% 0%, rgba(120,87,255,.3), transparent 55%),
+        linear-gradient(120deg, #17152F, #11182B);
+      margin-bottom: 28px;
+    }
+
+    .welcome-banner h2 {
+      font-size: 23px;
+      margin-bottom: 9px;
+    }
+
+    .welcome-banner p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 2;
+      margin-bottom: 20px;
+      max-width: 550px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+      margin-bottom: 35px;
+    }
+
+    .stat-card {
+      padding: 21px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 18px;
+    }
+
+    .stat-icon {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .stat-number {
+      font-size: 27px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .content-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+
+    .content-heading h2 {
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .content-heading a {
+      color: var(--cyan);
+      font-size: 13px;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 17px;
+    }
+
+    .quick-card {
+      padding: 23px;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, #17152F, #11182B);
+      border-radius: 18px;
+      transition: .25s;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(120,87,255,.5);
+    }
+
+    .quick-card .icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .quick-card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .quick-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+      margin-bottom: 15px;
+    }
+
+    .quick-card a {
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .empty-state {
+      padding: 30px 20px;
+      text-align: center;
+      border: 1px dashed rgba(255,255,255,.15);
+      border-radius: 18px;
+      color: var(--muted);
+      line-height: 2;
+      margin-top: 25px;
+    }
+
+    .empty-state span {
+      display: block;
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    @media(max-width:850px) {
+      .dashboard-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        border-left: 0;
+        border-bottom: 1px solid var(--border);
+        padding: 12px;
+      }
+
+      .student-profile {
+        display: none;
+      }
+
+      .side-menu {
+        display: flex;
+        overflow-x: auto;
+      }
+
+      .side-menu a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+
+      .dashboard-main {
+        padding: 25px 18px;
+      }
+    }
+
+    @media(max-width:550px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quick-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome-header {
+        align-items: flex-start;
+      }
+
+      .welcome-banner {
+        padding: 23px 19px;
+      }
+
+      .welcome-banner h2 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+
+  <header>
+    <div class="container navbar">
+      <a href="../index.html" class="brand">
+        <div class="brand-icon">ب</div>
+        <div class="brand-name">BAHTHY<span>.</span></div>
+      </a>
+
+      <a href="../pages/login.html" class="btn btn-outline" id="logoutLink">
+        تسجيل الخروج
+      </a>
+    </div>
+  </header>
+
+  <div class="dashboard-layout">
+
+    <aside class="sidebar">
+
+      <div class="student-profile">
+        <div class="avatar" id="avatar">ط</div>
+        <h3 id="studentName">الطالب</h3>
+        <p>حساب الطالب</p>
+      </div>
+
+      <nav class="side-menu">
+        <a href="dashboard.html" class="active">🏠 لوحة التحكم</a>
+        <a href="../pages/subjects.html">📚 ابدأ بحثك</a>
+        <a href="my-research.html">📄 أبحاثي</a>
+        <a href="notifications.html">🔔 الإشعارات</a>
+        <a href="profile.html">👤 بياناتي</a>
+        <a href="../index.html">🌐 الصفحة الرئيسية</a>
+      </nav>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+      <div class="welcome-header">
+        <div>
+          <h1>مرحبًا بك 👋</h1>
+          <p>من هنا تقدر تتابع رحلتك البحثية بالكامل.</p>
+        </div>
+
+        <div class="notification" title="الإشعارات">🔔</div>
+      </div>
+
+      <section class="welcome-banner">
+        <h2>ابدأ رحلتك البحثية مع BAHTHY</h2>
+        <p>
+          اختر المادة والموضوع المناسب، ثم أضف بيانات فريقك
+          وتابع بحثك حتى اكتماله.
+        </p>
+        <a href="../pages/subjects.html" class="btn btn-primary">
+          ابدأ بحثك الآن ←
+        </a>
+      </section>
+
+      <section class="stats-grid">
+
+        <article class="stat-card">
+          <div class="stat-icon">📚</div>
+          <div class="stat-number" id="totalResearch">0</div>
+          <div class="stat-label">إجمالي أبحاثك</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon">⚙️</div>
+          <div class="stat-number" id="activeResearch">0</div>
+          <div class="stat-label">أبحاث قيد التنفيذ</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon">✅</div>
+          <div class="stat-number" id="completedResearch">0</div>
+          <div class="stat-label">أبحاث مكتملة</div>
+        </article>
+
+      </section>
+
+      <div class="content-heading">
+        <h2>الوصول السريع</h2>
+      </div>
+
+      <section class="quick-grid">
+
+        <article class="quick-card">
+          <div class="icon">✦</div>
+          <h3>إنشاء بحث جديد</h3>
+          <p>ابدأ باختيار المادة والموضوع الذي تريد إعداد بحث عنه.</p>
+          <a href="../pages/subjects.html">ابدأ الآن ←</a>
+        </article>
+
+        <article class="quick-card">
+          <div class="icon">📂</div>
+          <h3>أبحاثي السابقة</h3>
+          <p>راجع طلباتك السابقة وتابع حالة كل بحث.</p>
+          <a href="my-research.html">عرض أبحاثي ←</a>
+        </article>
+
+        <article class="quick-card">
+          <div class="icon">🔔</div>
+          <h3>مركز الإشعارات</h3>
+          <p>تابع آخر التحديثات المتعلقة بحسابك وأبحاثك.</p>
+          <a href="notifications.html">عرض الإشعارات ←</a>
+        </article>
+
+        <article class="quick-card">
+          <div class="icon">👤</div>
+          <h3>الملف الشخصي</h3>
+          <p>راجع بيانات حسابك الشخصية وإعداداتك.</p>
+          <a href="profile.html">إدارة الحساب ←</a>
+        </article>
+
+      </section>
+
+      <section class="empty-state">
+        <span>📝</span>
+        لا توجد أبحاث حتى الآن.
+        <br>
+        ابدأ أول بحث لك وسيظهر هنا.
+      </section>
+
+    </main>
+
+  </div>
+
+  <footer>
+    جميع الحقوق محفوظة © <strong>BAHTHY</strong> 2026
+  </footer>
+
+  <script>
+    const studentName = document.getElementById("studentName");
+    const avatar = document.getElementById("avatar");
+
+    // بيانات عرض مؤقتة لحين ربط Firebase.
+    const savedName = localStorage.getItem("bahthy_student_name");
+
+    if (savedName) {
+      studentName.textContent = savedName;
+      avatar.textContent = savedName.trim().charAt(0) || "ط";
+    }
+
+    document.getElementById("logoutLink").addEventListener("click", () => {
+      localStorage.removeItem("bahthy_student_name");
+    });
+  </script>
+
+</body>
+</html>
