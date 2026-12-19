@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أبحاثي | بحثي</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .page{max-width:950px;margin:auto;padding:28px 18px 60px}
+    .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+    .top a{color:#00D4FF;text-decoration:none}
+    .heading{margin-bottom:25px}
+    .heading h1{font-size:30px;margin-bottom:8px}
+    .heading p,.muted{color:#aeb6ca;line-height:1.8}
+    .card{background:#17152F;border:1px solid #383153;border-radius:19px;padding:22px;margin-bottom:17px}
+    .card h2{font-size:19px;margin-top:0}
+    .status{display:inline-block;padding:7px 13px;border-radius:20px;background:#292348;color:#c8baff;font-size:13px}
+    .details{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:18px}
+    .detail{background:#090E1A;padding:14px;border-radius:12px;min-width:0}
+    .detail small{display:block;color:#aeb6ca;margin-bottom:8px}
+    .detail strong{overflow-wrap:anywhere}
+    .progress-track{height:11px;background:#090E1A;border-radius:20px;overflow:hidden;margin:14px 0}
+    .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#7857FF,#00D4FF);border-radius:20px;transition:width .3s}
+    .steps{display:grid;gap:13px;margin-top:20px}
+    .step{display:flex;align-items:center;gap:12px;color:#aeb6ca}
+    .dot{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#292348;color:#c8baff;flex-shrink:0}
+    .step.done{color:#00D4FF}
+    .step.done .dot{background:#12483e;color:#7df0cb}
+    .empty{text-align:center;padding:30px 15px}
+    .empty-icon{font-size:42px}
+    .btn{display:inline-block;text-decoration:none;text-align:center;padding:12px 18px;border-radius:11px;background:linear-gradient(120deg,#7857FF,#00D4FF);color:#090E1A;font-weight:bold;border:0;cursor:pointer}
+    .btn-secondary{background:transparent;border:1px solid #7857FF;color:white}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+    .note{background:#101b2b;border-right:3px solid #00D4FF;padding:13px;border-radius:9px;color:#cdd6e9;line-height:1.8}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="top">
+      <a href="dashboard.html">← لوحة التحكم</a>
+      <a href="notifications.html">الإشعارات</a>
+    </div>
+
+    <header class="heading">
+      <h1>أبحاثي</h1>
+      <p>تابع طلباتك ومراحل إعداد أبحاثك من مكان واحد.</p>
+    </header>
+
+    <section id="researchContainer"></section>
+  </main>
+
+  <script>
+    const container = document.getElementById("researchContainer");
+
+    function getValue(key, fallback = "") {
+      return localStorage.getItem(key) || fallback;
+    }
+
+    function renderResearch() {
+      const subject = getValue("bahthy_selected_subject");
+      const topic = getValue("bahthy_selected_topic");
+
+      if (!subject || !topic) {
+        container.innerHTML = `
+          <section class="card empty">
+            <div class="empty-icon">📚</div>
+            <h2>لا توجد أبحاث مسجلة حتى الآن</h2>
+            <p class="muted">ابدأ باختيار مادة وموضوع لتجهيز طلب بحث جديد.</p>
+            <a class="btn" href="../pages/subjects.html">ابدأ بحثك الآن</a>
+          </section>
+        `;
+        return;
+      }
+
+      const amount = getValue("bahthy_payment_amount", "لم يُسجل");
+      const paymentStatus = getValue("bahthy_payment_status", "لم يتم إرسال الطلب");
+      const researchStatus = getValue("bahthy_research_status", "بانتظار ربط النظام");
+      const rejectionReason = getValue("bahthy_rejection_reason");
+      const progress = Math.max(0, Math.min(100,
+        Number(getValue("bahthy_research_progress", "0")) || 0
+      ));
+
+      const steps = [
+        "اختيار المادة والموضوع",
+        "إدخال بيانات فريق البحث",
+        "إرسال طلب الدفع",
+        "مراجعة المالك والموافقة",
+        "إعداد البحث",
+        "اكتمال البحث وتجهيزه"
+      ];
+
+      const currentStep = Math.min(
+        Number(getValue("bahthy_research_step", "2")) || 0,
+        steps.length
+      );
+
+      const team = JSON.parse(getValue("bahthy_team_students", "[]"));
+      const group = getValue("bahthy_group_name", "سيتم اقتراحه لاحقًا");
+
+      container.innerHTML = `
+        <section class="card">
+          <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <h2>طلب البحث الحالي</h2>
+            <span class="status"></span>
+          </div>
+
+          <div class="details">
+            <div class="detail">
+              <small>المادة</small>
+              <strong id="subjectValue"></strong>
+            </div>
+            <div class="detail">
+              <small>الموضوع</small>
+              <strong id="topicValue"></strong>
+            </div>
+            <div class="detail">
+              <small>اسم المجموعة</small>
+              <strong id="groupValue"></strong>
+            </div>
+            <div class="detail">
+              <small>عدد الطلاب</small>
+              <strong id="teamValue"></strong>
+            </div>
+            <div class="detail">
+              <small>مبلغ التحويل</small>
+              <strong id="amountValue"></strong>
+            </div>
+            <div class="detail">
+              <small>حالة الدفع</small>
+              <strong id="paymentValue"></strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>تقدم إعداد البحث</h2>
+          <p class="muted" id="researchStatus"></p>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${progress}%"></div>
+          </div>
+          <strong>${progress}%</strong>
+
+          <div class="steps" id="stepsList"></div>
+        </section>
+
+        <section class="card" id="rejectionCard" hidden>
+          <h2>سبب رفض الطلب</h2>
+          <p id="rejectionText"></p>
+        </section>
+
+        <section class="card">
+          <h2>ماذا يمكنك أن تفعل؟</h2>
+          <p class="note">
+            هذه الصفحة تعرض بيانات محفوظة محليًا بشكل تجريبي. متابعة الحالة الفعلية تحتاج إلى ربط قاعدة البيانات ولوحة المالك.
+          </p>
+          <div class="actions">
+            <a class="btn btn-secondary" href="team-details.html">تعديل بيانات الفريق</a>
+            <a class="btn" href="../pages/subjects.html">طلب بحث جديد</a>
+          </div>
+        </section>
+      `;
+
+      document.querySelector(".status").textContent = researchStatus;
+      document.getElementById("subjectValue").textContent = subject;
+      document.getElementById("topicValue").textContent = topic;
+      document.getElementById("groupValue").textContent = group;
+      document.getElementById("teamValue").textContent = team.length + " طلاب";
+      document.getElementById("amountValue").textContent = amount + " جنيه";
+      document.getElementById("paymentValue").textContent = paymentStatus;
+      document.getElementById("researchStatus").textContent = researchStatus;
+
+      const stepsList = document.getElementById("stepsList");
+      steps.forEach((step, index) => {
+        const item = document.createElement("div");
+        item.className = "step" + (index < currentStep ? " done" : "");
+
+        const dot = document.createElement("span");
+        dot.className = "dot";
+        dot.textContent = index < currentStep ? "✓" : index + 1;
+
+        const label = document.createElement("span");
+        label.textContent = step;
+
+        item.append(dot, label);
+        stepsList.appendChild(item);
+      });
+
+      if (rejectionReason) {
+        document.getElementById("rejectionCard").hidden = false;
+        document.getElementById("rejectionText").textContent = rejectionReason;
+      }
+    }
+
+    renderResearch();
+  </script>
+</body>
+</html>
